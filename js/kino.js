@@ -110,53 +110,50 @@ const movies = [
   },
 ];
 
-// Rozpis promitani (Cinema City Novy Smichov a CineStar Cerny Most)
-const cinemas = {
-  cc: "Cinema City Nový Smíchov",
-  cs: "CineStar Černý Most",
-};
+// Rozpis promitani Kina Obzor. Prefixy zachovavaji odkazy na existujici rezervace.
+const cinemaName = "Kino Obzor";
 
 const schedule = [
   {
-    venue: "cc", filmId: "drevorubec", hall: "10", format: "2D", language: "České znění",
+    idPrefix: "cc", filmId: "drevorubec", hall: "10", format: "2D", language: "České znění",
     timesByDate: { "2026-11-24": ["16:20", "18:30"], "2026-11-25": ["16:20", "18:30"] },
   },
   {
-    venue: "cc", filmId: "drevorubec", hall: "8", format: "2D", language: "České znění",
+    idPrefix: "cc", filmId: "drevorubec", hall: "8", format: "2D", language: "České znění",
     timesByDate: {
       "2026-11-26": ["15:10"], "2026-11-27": ["15:10"], "2026-11-28": ["15:10"],
       "2026-11-29": ["15:10"], "2026-11-30": ["15:10"], "2026-12-01": ["15:10"],
     },
   },
   {
-    venue: "cc", filmId: "ebenezer", hall: "11", format: "2D", language: "České titulky",
+    idPrefix: "cc", filmId: "ebenezer", hall: "11", format: "2D", language: "České titulky",
     timesByDate: {
       "2026-11-26": ["15:40", "20:30"], "2026-11-27": ["15:40", "20:30"], "2026-11-28": ["15:40", "20:30"],
       "2026-11-29": ["15:40", "20:30"], "2026-11-30": ["15:40", "20:30"], "2026-12-01": ["15:40", "20:30"],
     },
   },
   {
-    venue: "cc", filmId: "ebenezer", hall: "7", format: "3D", language: "České titulky",
+    idPrefix: "cc", filmId: "ebenezer", hall: "7", format: "3D", language: "České titulky",
     timesByDate: { "2026-11-24": ["21:00"], "2026-11-25": ["21:00"] },
   },
   {
-    venue: "cc", filmId: "ebenezer", hall: "7", format: "2D", language: "Český dabing",
+    idPrefix: "cc", filmId: "ebenezer", hall: "7", format: "2D", language: "Český dabing",
     timesByDate: { "2026-11-24": ["13:50"], "2026-11-25": ["13:50"] },
   },
   {
-    venue: "cc", filmId: "ebenezer", hall: "8", format: "2D", language: "České titulky",
+    idPrefix: "cc", filmId: "ebenezer", hall: "8", format: "2D", language: "České titulky",
     timesByDate: { "2026-11-24": ["17:30"], "2026-11-25": ["17:30"] },
   },
   {
-    venue: "cc", filmId: "ebenezer", hall: "8", format: "2D", language: "Český dabing",
+    idPrefix: "cc", filmId: "ebenezer", hall: "8", format: "2D", language: "Český dabing",
     timesByDate: { "2026-11-24": ["12:30", "15:00"], "2026-11-25": ["12:30", "15:00"] },
   },
   {
-    venue: "cc", filmId: "ebenezer", hall: "9", format: "2D", language: "České titulky",
+    idPrefix: "cc", filmId: "ebenezer", hall: "9", format: "2D", language: "České titulky",
     timesByDate: { "2026-11-24": ["16:30"] },
   },
   {
-    venue: "cc", filmId: "hunger-games", hall: "1", format: "2D", language: "České titulky",
+    idPrefix: "cc", filmId: "hunger-games", hall: "1", format: "2D", language: "České titulky",
     timesByDate: {
       "2026-11-24": ["14:20", "17:30", "20:40"], "2026-11-25": ["14:20", "17:30", "20:40"],
       "2026-11-26": ["14:10", "17:20", "20:30"], "2026-11-27": ["14:10", "17:20", "20:30"],
@@ -165,21 +162,21 @@ const schedule = [
     },
   },
   {
-    venue: "cc", filmId: "hunger-games", hall: "12", format: "3D", language: "České titulky",
+    idPrefix: "cc", filmId: "hunger-games", hall: "12", format: "3D", language: "České titulky",
     timesByDate: {
       "2026-11-24": ["20:00"], "2026-11-25": ["20:10"], "2026-11-26": ["20:00"], "2026-11-27": ["20:00"],
       "2026-11-28": ["20:00"], "2026-11-29": ["20:00"], "2026-11-30": ["20:00"], "2026-12-01": ["20:00"],
     },
   },
   {
-    venue: "cc", filmId: "hunger-games", hall: "12", format: "3D", language: "Český dabing",
+    idPrefix: "cc", filmId: "hunger-games", hall: "12", format: "3D", language: "Český dabing",
     timesByDate: {
       "2026-11-24": ["14:40"], "2026-11-25": ["14:40"], "2026-11-26": ["16:40"], "2026-11-27": ["16:40"],
       "2026-11-28": ["16:40"], "2026-11-29": ["16:40"], "2026-11-30": ["16:40"], "2026-12-01": ["16:40"],
     },
   },
   {
-    venue: "cc", filmId: "hunger-games", hall: "2", format: "2D", language: "České titulky",
+    idPrefix: "cc", filmId: "hunger-games", hall: "2", format: "2D", language: "České titulky",
     timesByDate: {
       "2026-11-24": ["13:00", "16:10", "19:20"], "2026-11-25": ["13:00", "16:10", "19:20"],
       "2026-11-26": ["13:40", "16:50", "20:00"], "2026-11-27": ["13:40", "16:50", "20:00"],
@@ -188,7 +185,7 @@ const schedule = [
     },
   },
   {
-    venue: "cc", filmId: "hunger-games", hall: "3", format: "4DX 2D", language: "České titulky",
+    idPrefix: "cc", filmId: "hunger-games", hall: "3", format: "4DX 2D", language: "České titulky",
     timesByDate: {
       "2026-11-24": ["18:20", "21:30"], "2026-11-25": ["18:20", "21:30"],
       "2026-11-26": ["18:10", "21:20"], "2026-11-27": ["18:10", "21:20"],
@@ -197,14 +194,14 @@ const schedule = [
     },
   },
   {
-    venue: "cc", filmId: "hunger-games", hall: "3", format: "4DX 2D", language: "Český dabing",
+    idPrefix: "cc", filmId: "hunger-games", hall: "3", format: "4DX 2D", language: "Český dabing",
     timesByDate: {
       "2026-11-24": ["12:00", "15:10"], "2026-11-25": ["15:10"], "2026-11-26": ["15:00"], "2026-11-27": ["15:00"],
       "2026-11-28": ["14:50"], "2026-11-29": ["14:50"], "2026-11-30": ["15:00"], "2026-12-01": ["15:00"],
     },
   },
   {
-    venue: "cc", filmId: "hunger-games", hall: "4", format: "2D", language: "České titulky",
+    idPrefix: "cc", filmId: "hunger-games", hall: "4", format: "2D", language: "České titulky",
     timesByDate: {
       "2026-11-26": ["16:00", "19:10"], "2026-11-27": ["16:00", "19:10"],
       "2026-11-28": ["18:00", "21:20"], "2026-11-29": ["18:00", "21:20"],
@@ -212,34 +209,34 @@ const schedule = [
     },
   },
   {
-    venue: "cc", filmId: "hunger-games", hall: "4", format: "2D", language: "Český dabing",
+    idPrefix: "cc", filmId: "hunger-games", hall: "4", format: "2D", language: "Český dabing",
     timesByDate: { "2026-11-24": ["15:20", "18:30"], "2026-11-25": ["15:20", "18:30"] },
   },
   {
-    venue: "cc", filmId: "hunger-games", hall: "5", format: "2D", language: "České titulky",
+    idPrefix: "cc", filmId: "hunger-games", hall: "5", format: "2D", language: "České titulky",
     timesByDate: { "2026-11-24": ["18:00", "21:10"], "2026-11-25": ["18:00", "21:10"] },
   },
   {
-    venue: "cc", filmId: "hunger-games", hall: "8", format: "2D", language: "České titulky",
+    idPrefix: "cc", filmId: "hunger-games", hall: "8", format: "2D", language: "České titulky",
     timesByDate: { "2026-11-24": ["20:00"], "2026-11-25": ["20:00"] },
   },
   {
-    venue: "cc", filmId: "kocour", hall: "10", format: "2D", language: "Český dabing",
+    idPrefix: "cc", filmId: "kocour", hall: "10", format: "2D", language: "Český dabing",
     timesByDate: { "2026-11-24": ["14:00"], "2026-11-25": ["14:00"] },
   },
   {
-    venue: "cc", filmId: "kocour", hall: "2", format: "3D", language: "Český dabing",
+    idPrefix: "cc", filmId: "kocour", hall: "2", format: "3D", language: "Český dabing",
     timesByDate: { "2026-11-28": ["10:40"], "2026-11-29": ["10:40"] },
   },
   {
-    venue: "cc", filmId: "kocour", hall: "9", format: "2D", language: "Český dabing",
+    idPrefix: "cc", filmId: "kocour", hall: "9", format: "2D", language: "Český dabing",
     timesByDate: {
       "2026-11-26": ["12:30"], "2026-11-27": ["12:30"], "2026-11-28": ["10:10", "12:30"],
       "2026-11-29": ["10:10", "12:30"], "2026-11-30": ["12:30"], "2026-12-01": ["12:30"],
     },
   },
   {
-    venue: "cs", filmId: "drevorubec", hall: "2", format: "2D", language: "České znění",
+    idPrefix: "cs", filmId: "drevorubec", hall: "2", format: "2D", language: "České znění",
     timesByDate: {
       "2026-11-24": ["17:00", "19:10"], "2026-11-25": ["18:00"], "2026-11-26": ["17:20"],
       "2026-11-27": ["15:10", "17:20"], "2026-11-28": ["15:10", "17:20"], "2026-11-29": ["15:10", "17:20"],
@@ -247,32 +244,32 @@ const schedule = [
     },
   },
   {
-    venue: "cs", filmId: "ebenezer", hall: "10", format: "3D", language: "Český dabing",
+    idPrefix: "cs", filmId: "ebenezer", hall: "10", format: "3D", language: "Český dabing",
     timesByDate: { "2026-11-24": ["17:15"], "2026-11-25": ["17:15"] },
   },
   {
-    venue: "cs", filmId: "ebenezer", hall: "11", format: "2D", language: "Český dabing",
+    idPrefix: "cs", filmId: "ebenezer", hall: "11", format: "2D", language: "Český dabing",
     timesByDate: { "2026-11-24": ["19:20"] },
   },
   {
-    venue: "cs", filmId: "ebenezer", hall: "12", format: "3D", language: "Český dabing",
+    idPrefix: "cs", filmId: "ebenezer", hall: "12", format: "3D", language: "Český dabing",
     timesByDate: {
       "2026-11-26": ["15:10"], "2026-11-27": ["15:10"], "2026-11-28": ["15:10"],
       "2026-11-29": ["15:10"], "2026-11-30": ["15:10"], "2026-12-01": ["15:10"],
     },
   },
   {
-    venue: "cs", filmId: "ebenezer", hall: "4", format: "3D", language: "České titulky",
+    idPrefix: "cs", filmId: "ebenezer", hall: "4", format: "3D", language: "České titulky",
     timesByDate: {
       "2026-11-24": ["15:20"], "2026-11-27": ["15:20"], "2026-11-30": ["15:20"], "2026-12-01": ["15:20"],
     },
   },
   {
-    venue: "cs", filmId: "ebenezer", hall: "5", format: "2D", language: "České titulky",
+    idPrefix: "cs", filmId: "ebenezer", hall: "5", format: "2D", language: "České titulky",
     timesByDate: { "2026-11-24": ["20:40"] },
   },
   {
-    venue: "cs", filmId: "ebenezer", hall: "5", format: "2D", language: "Český dabing",
+    idPrefix: "cs", filmId: "ebenezer", hall: "5", format: "2D", language: "Český dabing",
     timesByDate: {
       "2026-11-24": ["13:10", "15:40", "18:10"], "2026-11-25": ["17:50", "20:20"], "2026-11-26": ["18:10"],
       "2026-11-27": ["15:40", "18:10"], "2026-11-28": ["13:10", "15:40", "18:10"], "2026-11-29": ["13:10", "15:40", "18:10"],
@@ -280,47 +277,47 @@ const schedule = [
     },
   },
   {
-    venue: "cs", filmId: "hunger-games", hall: "10", format: "2D", language: "Český dabing",
+    idPrefix: "cs", filmId: "hunger-games", hall: "10", format: "2D", language: "Český dabing",
     timesByDate: {
       "2026-11-24": ["20:15"], "2026-11-25": ["20:15"], "2026-11-26": ["13:50", "20:15"], "2026-11-27": ["13:50", "20:15"],
       "2026-11-28": ["13:50", "20:15"], "2026-11-29": ["13:50", "20:15"], "2026-11-30": ["13:50", "20:15"], "2026-12-01": ["13:50", "20:15"],
     },
   },
   {
-    venue: "cs", filmId: "hunger-games", hall: "11", format: "2D", language: "České titulky",
+    idPrefix: "cs", filmId: "hunger-games", hall: "11", format: "2D", language: "České titulky",
     timesByDate: { "2026-11-24": ["15:50"], "2026-11-25": ["15:50"] },
   },
   {
-    venue: "cs", filmId: "hunger-games", hall: "11", format: "2D", language: "Český dabing",
+    idPrefix: "cs", filmId: "hunger-games", hall: "11", format: "2D", language: "Český dabing",
     timesByDate: {
       "2026-11-26": ["15:50"], "2026-11-27": ["15:50"], "2026-11-28": ["15:50"],
       "2026-11-29": ["15:50"], "2026-11-30": ["15:50"], "2026-12-01": ["15:50"],
     },
   },
   {
-    venue: "cs", filmId: "hunger-games", hall: "12", format: "3D", language: "České titulky",
+    idPrefix: "cs", filmId: "hunger-games", hall: "12", format: "3D", language: "České titulky",
     timesByDate: {
       "2026-11-24": ["18:15"], "2026-11-25": ["18:15"], "2026-11-26": ["18:15"], "2026-11-27": ["18:15"],
       "2026-11-28": ["18:15"], "2026-11-29": ["18:15"], "2026-11-30": ["18:15"], "2026-12-01": ["18:15"],
     },
   },
   {
-    venue: "cs", filmId: "hunger-games", hall: "12", format: "3D", language: "Český dabing",
+    idPrefix: "cs", filmId: "hunger-games", hall: "12", format: "3D", language: "Český dabing",
     timesByDate: { "2026-11-24": ["14:50"], "2026-11-25": ["14:50"] },
   },
   {
-    venue: "cs", filmId: "hunger-games", hall: "4", format: "3D", language: "Český dabing",
+    idPrefix: "cs", filmId: "hunger-games", hall: "4", format: "3D", language: "Český dabing",
     timesByDate: {
       "2026-11-26": ["19:50"], "2026-11-27": ["19:50"], "2026-11-28": ["19:50"],
       "2026-11-29": ["19:50"], "2026-11-30": ["19:50"], "2026-12-01": ["19:50"],
     },
   },
   {
-    venue: "cs", filmId: "hunger-games", hall: "6", format: "2D", language: "České titulky",
+    idPrefix: "cs", filmId: "hunger-games", hall: "6", format: "2D", language: "České titulky",
     timesByDate: { "2026-11-24": ["17:40"], "2026-11-29": ["10:20", "13:40", "17:00", "20:20"] },
   },
   {
-    venue: "cs", filmId: "hunger-games", hall: "6", format: "2D", language: "Český dabing",
+    idPrefix: "cs", filmId: "hunger-games", hall: "6", format: "2D", language: "Český dabing",
     timesByDate: {
       "2026-11-24": ["14:20", "21:00"], "2026-11-25": ["17:45", "21:00"], "2026-11-26": ["18:50"],
       "2026-11-27": ["15:30", "18:50"], "2026-11-28": ["12:10", "15:30", "18:50"],
@@ -328,11 +325,11 @@ const schedule = [
     },
   },
   {
-    venue: "cs", filmId: "hunger-games", hall: "8", format: "2D", language: "Český dabing",
+    idPrefix: "cs", filmId: "hunger-games", hall: "8", format: "2D", language: "Český dabing",
     timesByDate: { "2026-11-28": ["11:20"], "2026-11-29": ["12:10", "15:30", "18:50"] },
   },
   {
-    venue: "cs", filmId: "hunger-games", hall: "9", format: "2D", language: "České titulky",
+    idPrefix: "cs", filmId: "hunger-games", hall: "9", format: "2D", language: "České titulky",
     timesByDate: {
       "2026-11-24": ["13:40", "20:20"], "2026-11-25": ["20:20"], "2026-11-26": ["20:20"],
       "2026-11-27": ["13:40", "17:00", "20:20"], "2026-11-28": ["10:20", "13:40", "17:00", "20:20"],
@@ -340,11 +337,11 @@ const schedule = [
     },
   },
   {
-    venue: "cs", filmId: "hunger-games", hall: "9", format: "2D", language: "Český dabing",
+    idPrefix: "cs", filmId: "hunger-games", hall: "9", format: "2D", language: "Český dabing",
     timesByDate: { "2026-11-24": ["17:00"] },
   },
   {
-    venue: "cs", filmId: "kocour", hall: "3", format: "3D", language: "Český dabing",
+    idPrefix: "cs", filmId: "kocour", hall: "3", format: "3D", language: "Český dabing",
     timesByDate: { "2026-11-28": ["12:00"], "2026-11-29": ["12:00"] },
   },
 ];
@@ -371,8 +368,8 @@ for (const day of availableDays) {
   for (const group of schedule) {
     for (const time of group.timesByDate[templateDay] || []) {
       screenings.push({
-        id: group.venue + "-" + day + "-" + group.hall + "-" + time.replace(":", "") + "-" + group.filmId,
-        venue: cinemas[group.venue],
+        id: group.idPrefix + "-" + day + "-" + group.hall + "-" + time.replace(":", "") + "-" + group.filmId,
+        venue: cinemaName,
         day: day,
         time: time,
         hall: group.hall,
@@ -392,7 +389,7 @@ for (const day of availableDays) {
     filmId: filmId,
     time: "19:00",
     hall: "1",
-    venue: "Kino Obzor",
+    venue: cinemaName,
     format: "Živě",
     language: "Česky",
   });
@@ -416,6 +413,14 @@ function escapeHtml(text) {
   const div = document.createElement("div");
   div.textContent = text || "";
   return div.innerHTML.replace(/"/g, "&quot;");
+}
+
+// Oba filmove rozpisy pouzivaji stejna cisla salu. Pismeno je v ramci kina odlisuje.
+function formatPlace(showId, hall) {
+  let section = "";
+  if (showId?.startsWith("cc-")) section = "A";
+  if (showId?.startsWith("cs-")) section = "B";
+  return cinemaName + " · sál " + section + hall;
 }
 
 function getMovieById(id) {
@@ -998,8 +1003,9 @@ function initProgram() {
               const formatClass =
                 show.format === "4DX 2D" ? " is-4dx" : show.format === "3D" ? " is-3d" : "";
               const badge = getFormatBadge(show);
-              const info = show.venue + " · Sál " + show.hall + " · " + show.format + " · " + show.language;
-              const label = show.time + " " + badge + " – " + movie.title + " (" + show.venue + ", sál " + show.hall + ")";
+              const place = formatPlace(show.id, show.hall);
+              const info = place + " · " + show.format + " · " + show.language;
+              const label = show.time + " " + badge + " – " + movie.title + " (" + place + ")";
               return `
                 <a class="time-chip${formatClass}" href="rezervace.html?show=${show.id}" title="${escapeHtml(info)}" aria-label="${escapeHtml(label)}">
                   <span>${show.time}</span>
@@ -1141,6 +1147,13 @@ function initFilmDetail() {
   }
 
   document.title = movie.title + " | Kino Obzor";
+  const description = movie.category === "kino"
+    ? `Kdy hrají film ${movie.title} v Kině Obzor? Podívejte se na časy promítání, obsazení a cenu vstupného. Film trvá ${movie.length} minut.`
+    : `Vyberte si termín představení ${movie.title} v Kině Obzor. V detailu najdete účinkující, délku vystoupení a cenu vstupného.`;
+  document.querySelector('meta[name="description"]')?.setAttribute("content", description);
+  document.querySelector('meta[name="keywords"]')?.setAttribute("content",
+    `${movie.title} v Kině Obzor, termíny a vstupenky na ${movie.title}`
+  );
   document.getElementById("film-breadcrumb").textContent = movie.title;
 
   const movieShows = screenings.filter((s) => s.filmId === movie.id);
@@ -1184,7 +1197,7 @@ function initFilmDetail() {
                 <div>
                   <strong>${formatShortDate(show.day)} · ${show.time}</strong>
                   <p>
-                    ${show.venue} · sál ${show.hall} ·
+                    ${escapeHtml(formatPlace(show.id, show.hall))} ·
                     ${movie.category === "kino" ? show.format + " · " + show.language : "Živé vystoupení"}
                   </p>
                 </div>
@@ -1260,7 +1273,7 @@ function showBookingConfirmation(booking) {
       <div class="ticket">
         <span class="section-label muted">Vstupenka</span>
         <h3>${movie ? movie.title : escapeHtml(booking.filmTitle)}</h3>
-        <p>${formatShortDate(booking.day)} · ${booking.time} · ${escapeHtml(booking.venue)} · sál ${escapeHtml(booking.hall)}</p>
+        <p>${formatShortDate(booking.day)} · ${booking.time} · ${escapeHtml(formatPlace(booking.showId, booking.hall))}</p>
         <p>Sedadla: <strong>${escapeHtml(booking.seats.join(", "))}</strong></p>
         <p>Na jméno: ${escapeHtml(booking.name)}</p>
         <p>Celkem: <strong>${formatPrice(booking.total)}</strong></p>
@@ -1301,7 +1314,7 @@ function initBooking() {
       <section class="seat-panel">
         <h2 class="seat-title">${movie.title}</h2>
         <p class="muted seat-details">
-          ${formatShortDate(show.day)} · ${show.time} · ${show.venue} · sál ${show.hall} · ${show.format}
+          ${formatShortDate(show.day)} · ${show.time} · ${escapeHtml(formatPlace(show.id, show.hall))} · ${show.format}
         </p>
         <div class="steps">
           <span class="active"><b>1</b> Vyberte místa</span>
@@ -1503,7 +1516,7 @@ function renderAccount() {
                     <img src="${movie ? movie.image : "assets/img/kino.webp"}" alt="">
                     <div>
                       <h3>${escapeHtml(title)}</h3>
-                      <p>${formatShortDate(r.day)} · ${r.time} · ${escapeHtml(r.venue || "Kino Obzor")} · sál ${escapeHtml(r.hall)}</p>
+                      <p>${formatShortDate(r.day)} · ${r.time} · ${escapeHtml(formatPlace(r.showId, r.hall))}</p>
                       <p>Sedadla ${escapeHtml(r.seats.join(", "))} · ${formatPrice(r.total)}</p>
                     </div>
                     <div>
