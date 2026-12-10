@@ -349,11 +349,27 @@ const schedule = [
   },
 ];
 
-// Vytvoreni seznamu vsech promitani
+// Program na dnesek a dalsich 9 kalendarnich dni
+const todayStr = toDateString(new Date());
+const availableDays = [];
+const programDate = parseDate(todayStr);
+for (let i = 0; i < 10; i++) {
+  availableDays.push(toDateString(programDate));
+  programDate.setDate(programDate.getDate() + 1);
+}
+
+// Prvni tyden rozpisu urcuje casy pro jednotlive dny v tydnu.
+const originalDays = [...new Set(schedule.flatMap((group) => Object.keys(group.timesByDate)))].sort();
+const templateByWeekday = new Map();
+for (const day of originalDays.slice(0, 7)) {
+  templateByWeekday.set(parseDate(day).getDay(), day);
+}
+
 const screenings = [];
-for (const group of schedule) {
-  for (const [day, times] of Object.entries(group.timesByDate)) {
-    for (const time of times) {
+for (const day of availableDays) {
+  const templateDay = originalDays.includes(day) ? day : templateByWeekday.get(parseDate(day).getDay());
+  for (const group of schedule) {
+    for (const time of group.timesByDate[templateDay] || []) {
       screenings.push({
         id: group.venue + "-" + day + "-" + group.hall + "-" + time.replace(":", "") + "-" + group.filmId,
         venue: cinemas[group.venue],
@@ -366,19 +382,10 @@ for (const group of schedule) {
       });
     }
   }
-}
 
-const availableDays = [];
-for (const item of screenings) {
-  if (!availableDays.includes(item.day)) {
-    availableDays.push(item.day);
-  }
-}
-availableDays.sort();
-
-// Pridani divadla a koncertu do programu
-availableDays.forEach((day, index) => {
-  const filmId = index % 2 === 0 ? "jazz-pod-obzorem" : "vecer-na-male-scene";
+  // Stridani akci vychazi z data, aby termin zustal stejny i po posunu programu.
+  const daysSinceStart = (Date.parse(day) - Date.parse(originalDays[0])) / 86400000;
+  const filmId = daysSinceStart % 2 === 0 ? "jazz-pod-obzorem" : "vecer-na-male-scene";
   screenings.push({
     id: "obzor-" + day + "-" + filmId,
     day: day,
@@ -389,7 +396,7 @@ availableDays.forEach((day, index) => {
     format: "Živě",
     language: "Česky",
   });
-});
+}
 
 screenings.sort((a, b) => a.day.localeCompare(b.day) || a.time.localeCompare(b.time));
 
@@ -425,8 +432,6 @@ function toDateString(date) {
   const day = String(date.getDate()).padStart(2, "0");
   return year + "-" + month + "-" + day;
 }
-
-const todayStr = toDateString(new Date());
 
 function parseDate(dayStr) {
   return new Date(dayStr + "T12:00:00");
@@ -865,13 +870,9 @@ function initProgram() {
   const fromDate = parseDate(availableDays[0]).toLocaleDateString("cs-CZ");
   const toDate = parseDate(availableDays[availableDays.length - 1]).toLocaleDateString("cs-CZ");
   document.getElementById("program-period").textContent =
-    "Výběr z programu pražských kin od " + fromDate + " do " + toDate + ".";
+    "Ukázkový program od " + fromDate + " do " + toDate + ".";
 
-  if (todayStr > availableDays[availableDays.length - 1]) {
-    document.getElementById("program-title").textContent = "Archiv programu";
-  }
-
-  const defaultDay = availableDays.includes(todayStr) ? todayStr : availableDays[0];
+  const defaultDay = todayStr;
   const initialQuery = (urlParams.get("q") || "").slice(0, 80);
   const exactMatch = movies.find((m) => m.title.toLowerCase() === initialQuery.toLowerCase());
 
